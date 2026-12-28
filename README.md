@@ -1,32 +1,55 @@
-# Overview
-hexconv is a command-line utility that converts decimal values to hexadecimal, and hexadecimal to decimal.
+# hexconv
 
-It automatically detects if the value provided is decimal or hexadecimal. It then performs the conversion and outputs the result.
+A command-line tool that converts decimal numbers to hexadecimal and back, in C.
 
-The value can be provided by argument, or by standard input. Piping values from the output of other binaries can be done.
-# Dependencies
-Building the hexconv binary requires no more dependencies than the C standard library. The build process will not work for operating systems other than *NIX based ones.
-# Installation
-Installation requires two steps:
-### 1. Installing Build Dependencies
-Install the dependencies listed in the previous section.
-### 2. Installing hexconv
-In order to build the binary, run the following:
+**Created:** 15 July 2026 or earlier  
+**Last changed:** 15 July 2026
+
+## About
+
+hexconv detects whether a number is decimal or hexadecimal, and converts it to the other. The number can be an argument or come from standard input, so you can pipe the output of other programs into it.
+
+## Tools and libraries
+
+- GCC and Make
+- C standard library
+- Linux or another Unix-like system
+
+## Building
+
 ```
 git clone https://github.com/sewmo/hexconv.git
 cd hexconv
 make
-./hexconv
 ```
-In order to install it to the system binary directories, run the following:
+
+To install it to `/usr/local/bin`, or remove it again:
+
 ```
-make install
+sudo make install
+sudo make uninstall
 ```
-In order to uninstall it from the system binary directories, run the following:
+
+## Usage
+
 ```
-make uninstall
+$ ./hexconv 255
+0x00FF
+$ ./hexconv 0xFF
+255
+$ echo 255 | ./hexconv
+0x00FF
 ```
-# Technical Overview
-Not much to say here. The process of converting a hexadecimal value to decimal, and vice-versa, is relatively simple.
-# Notes
-The project is finished.
+
+Hexadecimal numbers must start with `0x`.
+
+## Known bugs
+
+- Decimal numbers above 65535 are rejected as too large.
+- Hexadecimal numbers above `0x7FFFFFFF` overflow. `0xFFFFFFFF` becomes -1.
+- Negative hexadecimal numbers give a wrong result.
+- Invalid digits, as in `0xZZ`, print an error but are still converted.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
